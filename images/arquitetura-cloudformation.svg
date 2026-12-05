@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Arquitetura do laboratório AWS CloudFormation">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 15px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:12;ry:12}
+      .aws{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:12;ry:12}
+      .blue{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:12;ry:12}
+      .green{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:12;ry:12}
+      .purple{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2;rx:12;ry:12}
+      .arrow{stroke:#4b5563;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .arrowBlue{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#arrowBlue)}
+      .arrowGreen{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#arrowGreen)}
+      .dashed{stroke-dasharray:6 5}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="44" text-anchor="middle" class="title">AWS CloudFormation — do recurso simples à aplicação escalável</text>
+  <text x="600" y="70" text-anchor="middle" class="sub">Template YAML → Pilha → Recursos AWS → Change sets → Atualizações</text>
+
+  <!-- User / template -->
+  <rect x="40" y="140" width="210" height="120" class="box"/>
+  <text x="145" y="175" text-anchor="middle" class="label">Praticante</text>
+  <text x="145" y="198" text-anchor="middle" class="small">Console / template</text>
+  <text x="145" y="220" text-anchor="middle" class="tiny">YAML / JSON</text>
+  <text x="145" y="240" text-anchor="middle" class="tiny">parâmetros e revisão</text>
+
+  <rect x="300" y="120" width="240" height="160" class="aws"/>
+  <text x="420" y="155" text-anchor="middle" class="label">AWS CloudFormation</text>
+  <text x="420" y="178" text-anchor="middle" class="small">Cria e gerencia a pilha</text>
+  <text x="420" y="202" text-anchor="middle" class="tiny">• valida template</text>
+  <text x="420" y="222" text-anchor="middle" class="tiny">• provisiona recursos</text>
+  <text x="420" y="242" text-anchor="middle" class="tiny">• change set / update</text>
+  <text x="420" y="262" text-anchor="middle" class="tiny">• rollback / delete</text>
+
+  <path d="M250 200 L300 200" class="arrow"/>
+  <text x="275" y="190" text-anchor="middle" class="tiny">upload</text>
+
+  <!-- Phase 1 -->
+  <rect x="610" y="95" width="220" height="110" class="green"/>
+  <text x="720" y="128" text-anchor="middle" class="label">Etapa 1</text>
+  <text x="720" y="150" text-anchor="middle" class="small">Amazon S3 Bucket</text>
+  <text x="720" y="172" text-anchor="middle" class="tiny">acesso público bloqueado</text>
+  <text x="720" y="190" text-anchor="middle" class="tiny">Output: nome do bucket</text>
+
+  <rect x="860" y="95" width="300" height="110" class="box"/>
+  <text x="1010" y="128" text-anchor="middle" class="label">Ciclo de vida</text>
+  <text x="1010" y="152" text-anchor="middle" class="tiny">Create stack → CREATE_COMPLETE</text>
+  <text x="1010" y="172" text-anchor="middle" class="tiny">Delete stack → recurso removido</text>
+  <text x="1010" y="192" text-anchor="middle" class="tiny">DeletionPolicy: Retain → bucket preservado</text>
+
+  <path d="M540 170 L610 150" class="arrowBlue"/>
+  <path d="M830 150 L860 150" class="arrow"/>
+
+  <!-- Phase 2 -->
+  <rect x="610" y="280" width="540" height="180" class="blue"/>
+  <text x="880" y="310" text-anchor="middle" class="label">Etapa 2 — Aplicação web (instância única)</text>
+
+  <rect x="640" y="330" width="150" height="100" class="box"/>
+  <text x="715" y="360" text-anchor="middle" class="small" font-weight="700">Amazon EC2</text>
+  <text x="715" y="382" text-anchor="middle" class="tiny">Apache + PHP</text>
+  <text x="715" y="400" text-anchor="middle" class="tiny">cfn-init / cfn-hup</text>
+  <text x="715" y="418" text-anchor="middle" class="tiny">tag Name</text>
+
+  <rect x="820" y="330" width="140" height="100" class="box"/>
+  <text x="890" y="360" text-anchor="middle" class="small" font-weight="700">Security Group</text>
+  <text x="890" y="382" text-anchor="middle" class="tiny">HTTP :80</text>
+  <text x="890" y="402" text-anchor="middle" class="tiny">(regra extra no update)</text>
+  <text x="890" y="420" text-anchor="middle" class="tiny">VPC / subnet</text>
+
+  <rect x="990" y="330" width="130" height="100" class="box"/>
+  <text x="1055" y="360" text-anchor="middle" class="small" font-weight="700">Elastic IP</text>
+  <text x="1055" y="384" text-anchor="middle" class="tiny">URL de saída</text>
+  <text x="1055" y="404" text-anchor="middle" class="tiny">acesso ao site</text>
+
+  <path d="M540 235 L640 340" class="arrowBlue"/>
+  <path d="M790 380 L820 380" class="arrow"/>
+  <path d="M960 380 L990 380" class="arrow"/>
+
+  <!-- Phase 3 -->
+  <rect x="610" y="520" width="540" height="190" class="purple"/>
+  <text x="880" y="550" text-anchor="middle" class="label">Etapa 4 — Alta disponibilidade (atualização da mesma pilha)</text>
+
+  <rect x="640" y="570" width="150" height="110" class="box"/>
+  <text x="715" y="598" text-anchor="middle" class="small" font-weight="700">Load Balancer</text>
+  <text x="715" y="620" text-anchor="middle" class="tiny">DNS na saída</text>
+  <text x="715" y="640" text-anchor="middle" class="tiny">health check HTTP</text>
+  <text x="715" y="660" text-anchor="middle" class="tiny">distribui tráfego</text>
+
+  <rect x="820" y="570" width="150" height="110" class="box"/>
+  <text x="895" y="598" text-anchor="middle" class="small" font-weight="700">Auto Scaling</text>
+  <text x="895" y="620" text-anchor="middle" class="tiny">Launch Template</text>
+  <text x="895" y="640" text-anchor="middle" class="tiny">min 2 / max 3</text>
+  <text x="895" y="660" text-anchor="middle" class="tiny">multi-AZ</text>
+
+  <rect x="1000" y="570" width="120" height="110" class="box"/>
+  <text x="1060" y="598" text-anchor="middle" class="small" font-weight="700">Instâncias</text>
+  <text x="1060" y="622" text-anchor="middle" class="tiny">EC2 gerenciadas</text>
+  <text x="1060" y="642" text-anchor="middle" class="tiny">IAM profile</text>
+  <text x="1060" y="662" text-anchor="middle" class="tiny">app PHP</text>
+
+  <path d="M790 625 L820 625" class="arrowGreen"/>
+  <path d="M970 625 L1000 625" class="arrowGreen"/>
+  <path d="M880 460 L880 520" class="arrow dashed"/>
+  <text x="905" y="495" class="tiny">change set</text>
+
+  <!-- bottom note -->
+  <rect x="40" y="520" width="500" height="190" class="box"/>
+  <text x="290" y="552" text-anchor="middle" class="label">O que o change set mostra antes de aplicar</text>
+  <text x="70" y="584" class="small">• Qual recurso será criado, modificado ou substituído</text>
+  <text x="70" y="610" class="small">• Impacto de mudanças (imutável x mutável)</text>
+  <text x="70" y="636" class="small">• Troca de parâmetro: dev (t3.micro) → prod (t3.small)</text>
+  <text x="70" y="662" class="small">• Novo template: tags, security group, IAM role, ELB/ASG</text>
+  <text x="70" y="688" class="small">• Resultado: atualização controlada da mesma pilha</text>
+
+  <path d="M420 280 L420 520" class="arrow dashed"/>
+  <text x="432" y="410" class="tiny">revisar</text>
+</svg>
